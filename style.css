@@ -223,18 +223,18 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   Creator of
+   Personal projects
    -------------------------------------------------------------------------- */
 
+/* One app per row, stacked top to bottom; see the wide-screen rules below for
+   the name-and-stack column beside the description. */
 .projects {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1rem;
 }
 
 .project {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 10px;
   padding: var(--space-md);
   background: var(--color-surface);
@@ -267,7 +267,6 @@ main {
 }
 
 .project__meta {
-  margin-top: auto;
   padding-top: 6px;
 }
 
@@ -436,6 +435,30 @@ main {
   .education-item__period {
     margin-left: auto;
     padding-left: 1rem;
+  }
+
+  /* Each app as a horizontal row: name and stack on the left, description
+     on the right. */
+  .project {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 6px var(--space-lg);
+    align-items: start;
+  }
+
+  .project__title,
+  .project__meta {
+    grid-column: 1;
+  }
+
+  .project__description {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .project__meta {
+    margin-top: 0;
+    padding-top: 0;
   }
 }
 

@@ -140,16 +140,21 @@ a::after {
   border-left: 1px solid var(--color-divider);
 }
 
-/* "Creator of" cards → outlined, so they print cleanly even when the
-   browser's "background graphics" option is off. */
+/* Personal project rows → outlined, so they print cleanly even when the
+   browser's "background graphics" option is off. Stacked as blocks, for the
+   fragmentation reason given under Sections below. */
 .projects {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-sm);
+  display: block;
   break-inside: avoid;
 }
 
+.project + .project {
+  margin-top: var(--space-xs);
+}
+
 .project {
-  gap: 4px;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  gap: 2px var(--space-md);
   padding: var(--space-sm);
   background: none;
   border: 1px solid var(--color-divider);
