@@ -140,25 +140,19 @@ a::after {
   border-left: 1px solid var(--color-divider);
 }
 
-/* Personal project rows → outlined, so they print cleanly even when the
-   browser's "background graphics" option is off. Stacked as blocks, for the
-   fragmentation reason given under Sections below. */
+/* Personal project rows, stacked as blocks for the fragmentation reason given
+   under Sections below. */
 .projects {
   display: block;
   break-inside: avoid;
 }
 
 .project + .project {
-  margin-top: var(--space-xs);
+  margin-top: var(--space-sm);
 }
 
 .project {
-  grid-template-columns: 11.5rem minmax(0, 1fr);
   gap: 2px var(--space-md);
-  padding: var(--space-sm);
-  background: none;
-  border: 1px solid var(--color-divider);
-  border-radius: 1.5mm;
   break-inside: avoid;
 }
 
@@ -172,7 +166,7 @@ a::after {
 }
 
 .project__meta {
-  padding-top: 2px;
+  gap: 3px;
   font-size: 0.7rem;
 }
 
@@ -299,14 +293,20 @@ main {
 /* Inline-block rather than flex, for the same fragmentation reason as above. */
 .skill-tags {
   display: block;
-  margin-top: 4px;
-  font-size: 0.72rem;
+  margin-top: 5px;
+  font-size: 0.7rem;
   line-height: 1.45;
-  color: var(--color-ink-subtle);
 }
 
 .skill-tags li {
-  display: inline;
+  display: inline-block;
+  margin: 0 1px 3px 0;
+}
+
+.skill-tags li,
+.project__meta li {
+  padding: 0 5px;
+  border-radius: 1mm;
 }
 
 .education-item__degree,

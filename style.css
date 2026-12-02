@@ -226,19 +226,16 @@ main {
    Personal projects
    -------------------------------------------------------------------------- */
 
-/* One app per row, stacked top to bottom; see the wide-screen rules below for
-   the name-and-stack column beside the description. */
+/* One app per row, stacked top to bottom as plain rows, like Experience; see
+   the wide-screen rules below for the stack pushed right of the name. */
 .projects {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-md);
 }
 
 .project {
   display: grid;
-  gap: 10px;
-  padding: var(--space-md);
-  background: var(--color-surface);
-  border-radius: var(--radius-md);
+  gap: 6px;
 }
 
 .project__title {
@@ -262,12 +259,9 @@ main {
 }
 
 .section__body .project__description {
+  max-width: none;
   font-size: var(--font-size-sm);
-  line-height: 1.6;
-}
-
-.project__meta {
-  padding-top: 6px;
+  line-height: var(--line-height-base);
 }
 
 /* --------------------------------------------------------------------------
@@ -310,24 +304,28 @@ main {
   line-height: var(--line-height-relaxed);
 }
 
-/* Per-role skills, from the LinkedIn profile. */
+/* Tech as tags: per-role skills (from the LinkedIn profile) and each
+   project's stack. Outlined rather than filled, so they print cleanly even
+   with the browser's "background graphics" option off. */
 .skill-tags,
 .project__meta {
   list-style: none;
-  margin: var(--space-xs) 0 0;
+  margin: var(--space-sm) 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 2px var(--space-xs);
-  font-size: var(--font-size-xs);
-  color: var(--color-ink-subtle);
+  gap: 6px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
 }
 
-/* Separator is glued to the end of the preceding skill with a non-breaking
-   space, so a wrapped line never starts with a stray dot. */
-.skill-tags li:not(:last-child)::after,
-.project__meta li:not(:last-child)::after {
-  content: "\00a0·";
+.skill-tags li,
+.project__meta li {
+  padding: 1px 8px;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
 }
 
 /* --------------------------------------------------------------------------
@@ -437,23 +435,27 @@ main {
     padding-left: 1rem;
   }
 
-  /* Each app as a horizontal row: name and stack on the left, description
-     on the right. */
+  /* Name with its stack pushed right, as Experience does with dates, and the
+     description stacked underneath at full width. */
   .project {
-    grid-template-columns: 14rem minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    gap: 6px var(--space-lg);
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px var(--space-md);
+    align-items: baseline;
+  }
+
+  .project__title {
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-base);
   }
 
   .project__title,
   .project__meta {
-    grid-column: 1;
+    grid-row: 1;
   }
 
   .project__description {
-    grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 
   .project__meta {
