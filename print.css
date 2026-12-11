@@ -93,8 +93,9 @@ a::after {
 }
 
 .hero__logo {
-  max-height: 42px;
-  margin-left: -2px;
+  height: 30px;
+  width: auto;
+  margin-left: -1px;
 }
 
 .hero__role {

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hugo Bento — CV</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/jpeg" href="../assets/icon.jpg" sizes="288x288" />
+    <link rel="stylesheet" href="../style.css?v=7" />
+    <link rel="stylesheet" href="../print.css?v=7" media="print" />
+    <style>
+      .cv-bar {
+        max-width: var(--layout-width);
+        margin: 0 auto;
+        padding: 1.25rem 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        font-size: var(--font-size-sm);
+      }
+      .cv-bar__actions {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .cv-bar__btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: 7px;
+        border: 1px solid var(--color-divider);
+        background: var(--color-background);
+        color: var(--color-ink);
+        font: 500 0.875rem/1 var(--font-family);
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .cv-bar__btn::after { display: none; }
+      .cv-bar__btn--primary {
+        background: var(--color-ink);
+        border-color: var(--color-ink);
+        color: #fff;
+      }
+      .cv-bar__btn:hover { opacity: 0.84; }
+      @media screen {
+        .hero { padding-top: 2.5rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="cv-bar screen-only" aria-label="CV Actions">
+      <a href="./">← Brand Assets &amp; CV</a>
+      <div class="cv-bar__actions">
+        <a href="../hugo-bento-cv.pdf" download="Hugo Bento — CV.pdf" class="cv-bar__btn">Download PDF ↓</a>
+        <button type="button" class="cv-bar__btn cv-bar__btn--primary" id="print-cv">Print / Save PDF</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <p class="hero__brand">
+        <svg class="hero__logo" viewBox="0 0 206 46" role="img" aria-label="Hugo Bento" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="34" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="39" font-weight="500" letter-spacing="0.2">
+            <tspan fill="#2b2b2b">hugo</tspan><tspan fill="#5a5a5a">bento</tspan>
+          </text>
+        </svg>
+      </p>
+      <p class="hero__role">Product Developer · Ruby on Rails Engineer · UI/UX Designer</p>
+      <p class="hero__location screen-only">Lisbon, Portugal · Portuguese, English &amp; Spanish</p>
+      <div class="hero__intro">
+        <img src="../assets/pic.jpeg" alt="Portrait of Hugo Bento" class="hero__portrait" onerror="this.remove()" />
+        <div class="hero__text">
+          <h1 class="hero__title">Curriculum Vitae</h1>
+          <p class="hero__tagline">Focused on clean interfaces, resilient architecture, and AI-enhanced workflows.</p>
+          <ul class="print-contact print-only" aria-hidden="true">
+            <li>Lisbon, Portugal</li>
+            <li>mail@hugobento.com</li>
+            <li>hugobento.com</li>
+            <li>github.com/tostasqb</li>
+            <li>linkedin.com/in/tostasqb</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="about" class="section">
+        <div class="section__label">About</div>
+        <div class="section__body">
+          <p>
+            I'm a Senior Ruby on Rails Developer with a formal background in Design (IADE). I love building software and enjoy understanding how different businesses operate to help their products grow.
+          </p>
+          <p>
+            My approach combines technical depth with UI/UX craft. I modernize legacy platforms, design clear user journeys, and guide teams through measured delivery cycles. Whether working full-time inside an engineering team or partnering directly with founders, my goal is to ship dependable products and keep the process calm.
+          </p>
+          <p>
+            Based in Lisbon, Portugal. Fluent in Portuguese, English, and Spanish.
+          </p>
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <div class="section__label">Personal <br />Projects</div>
+        <div class="section__body">
+          <div class="projects">
+            <article class="project">
+              <h2 class="project__title"><a href="https://jorisloop.com" target="_blank" rel="noreferrer">jorisloop.com</a></h2>
+              <p class="project__description">An AI that delivers, not chats. You set a Routine and joris ships a purpose-built Delivery on time.</p>
+              <ul class="project__meta"><li>Rails 8.1</li><li>Ruby 4.0</li></ul>
+            </article>
+            <article class="project">
+              <h2 class="project__title"><a href="https://verniz.app" target="_blank" rel="noreferrer">verniz.app</a></h2>
+              <p class="project__description">A simple booking calendar for independent beauty professionals, with a personal booking link for every client.</p>
+              <ul class="project__meta"><li>Rails 8.1</li><li>Ruby 4.0</li></ul>
+            </article>
+            <article class="project">
+              <h2 class="project__title"><a href="https://github.com/tostasqb/calendar" target="_blank" rel="noreferrer">tostasqb/calendar</a></h2>
+              <p class="project__description">Every Google calendar you have, from several accounts, in one week, plus personal booking links.</p>
+              <ul class="project__meta"><li>Rails 8.1</li><li>Ruby 4.0</li><li>Open source</li></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="section">
+        <div class="section__label">Experience</div>
+        <div class="section__body">
+          <div class="experience-list">
+            <article class="experience-item">
+              <div class="experience-item__header">
+                <h3 class="experience-item__title">Strategic Partner &amp; Product/Tech Advisor</h3>
+                <div class="experience-item__company">Just In Time Data</div>
+                <time class="experience-item__period">January 2026 – Present</time>
+              </div>
+              <p class="experience-item__description">
+                Partnering closely with the founder and engineering team to guide product vision, architecture, and positioning for JustInTimeData's B2B FMCG analytics platform, serving enterprise retail clients.
+              </p>
+              <p class="experience-item__description">
+                Product &amp; Platform: Redesigned the core platform (jit-evolution), led an end-to-end AI analytics initiative, and restructured the web ecosystem to sharpen how the product serves retail and FMCG teams.
+              </p>
+              <p class="experience-item__description">
+                Technical Guidance: Shaped resilient engineering foundations, clean delivery cycles, and modern deployment practices.
+              </p>
+            </article>
+
+            <article class="experience-item">
+              <div class="experience-item__header">
+                <h3 class="experience-item__title">Product Developer</h3>
+                <div class="experience-item__company">Independent / Freelance</div>
+                <time class="experience-item__period">November 2021 – Present</time>
+              </div>
+              <p class="experience-item__description">
+                Working independently with companies and founders across engagements ranging from full-time senior engineering contracts to focused technical advisory retainers and 0→1 product builds.
+              </p>
+              <p class="experience-item__description">
+                Lead discovery and technical planning for web and AI-enabled initiatives: mapping requirements with stakeholders, designing clean interfaces and API architectures, and automating repetitive operational workflows.
+              </p>
+              <ul class="skill-tags"><li>Product Strategy</li><li>UI/UX Design</li><li>Ruby on Rails</li></ul>
+            </article>
+
+            <article class="experience-item">
+              <div class="experience-item__header">
+                <h3 class="experience-item__title">Senior Software Engineer</h3>
+                <div class="experience-item__company">ChartMogul</div>
+                <time class="experience-item__period">June 2024 – August 2026</time>
+              </div>
+              <p class="experience-item__description">
+                Worked with the integrations team to build and maintain data ingestion pipelines, delivering reliable, scalable solutions that strengthened billing and subscription data connectivity.
+              </p>
+              <ul class="skill-tags"><li>PostgreSQL</li><li>Ruby</li></ul>
+            </article>
+
+            <article class="experience-item">
+              <div class="experience-item__header">
+                <h3 class="experience-item__title">Senior Software Engineer</h3>
+                <div class="experience-item__company">Cint</div>
+                <time class="experience-item__period">April 2023 – March 2024</time>
+              </div>
+              <p class="experience-item__description">
+                Helped consolidate a legacy survey platform into a unified stack, building phased rollout plans, documenting support playbooks, and reducing incident noise for thousands of end users.
+              </p>
+              <ul class="skill-tags"><li>Ruby on Rails</li><li>Sidekiq</li><li>MySQL</li><li>MongoDB</li><li>Kubernetes</li><li>Docker</li></ul>
+            </article>
+
+            <article class="experience-item">
+              <div class="experience-item__header">
+                <h3 class="experience-item__title">Software Engineer</h3>
+                <div class="experience-item__company">carwow</div>
+                <time class="experience-item__period">August 2022 – November 2022</time>
+              </div>
+              <p class="experience-item__description">
+                Focused on TDD practices and full-time coding. Gained insights into how multiple engineering teams organize and collaborate at scale.
+              </p>
+              <ul class="skill-tags"><li>Ruby on Rails</li><li>RSpec</li><li>Elm</li><li>JavaScript</li></ul>
+            </article>
+
+            <article class="experience-item">
+              <div class="experience-item__header">
+                <h3 class="experience-item__title">Senior Developer &amp; Team Lead</h3>
+                <div class="experience-item__company">Runtime Revolution</div>
+                <time class="experience-item__period">November 2017 – August 2022</time>
+              </div>
+              <p class="experience-item__description">
+                Led cross-functional squads, identifying and removing blockers to maintain team velocity. Provided technical guidance, coached engineers, and kept teams aligned with client decision cycles.
+              </p>
+              <ul class="skill-tags"><li>Ruby on Rails</li><li>React.js</li><li>PostgreSQL</li><li>Elasticsearch</li><li>Redis</li><li>AWS</li><li>Heroku</li></ul>
+            </article>
+
+            <article class="experience-item">
+              <div class="experience-item__header">
+                <h3 class="experience-item__title">Web Consultant</h3>
+                <div class="experience-item__company">Wrightia, SA</div>
+                <time class="experience-item__period">November 2012 – August 2017</time>
+              </div>
+              <p class="experience-item__description">
+                Transitioned from the Microsoft ecosystem to open source through Ruby development, gaining hands-on experience in agile product development and startup delivery.
+              </p>
+              <ul class="skill-tags"><li>Ruby on Rails</li><li>PostgreSQL</li><li>Elasticsearch</li><li>Redis</li><li>Sidekiq</li></ul>
+            </article>
+
+            <article class="experience-item">
+              <div class="experience-item__header">
+                <h3 class="experience-item__title">Web Developer</h3>
+                <div class="experience-item__company">Cofidis Portugal</div>
+                <time class="experience-item__period">September 2009 – June 2012</time>
+              </div>
+              <p class="experience-item__description">
+                Delivered thoroughly planned, heavily tested web applications in a corporate financial environment using OutSystems and .NET.
+              </p>
+              <ul class="skill-tags"><li>.NET</li><li>ASP.NET</li><li>C#</li><li>SQL Server</li><li>OutSystems</li></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="expertise" class="section">
+        <div class="section__label">Technical <br />Skills</div>
+        <div class="section__body">
+          <div class="skills-grid">
+            <div class="skill-category">
+              <h3 class="skill-category__title">Core Stack</h3>
+              <ul class="list"><li>Ruby on Rails</li><li>RSpec &amp; TDD</li><li>Sidekiq</li><li>PostgreSQL</li></ul>
+            </div>
+            <div class="skill-category">
+              <h3 class="skill-category__title">Frontend &amp; Design</h3>
+              <ul class="list"><li>CSS</li><li>UI/UX Design</li><li>Responsive Systems</li><li>Interface Architecture</li></ul>
+            </div>
+            <div class="skill-category">
+              <h3 class="skill-category__title">AI &amp; Delivery</h3>
+              <ul class="list"><li>Agentic Coding Workflows</li><li>Design-first Prototyping</li><li>Workflow Automation</li><li>AI Feature Integration</li></ul>
+            </div>
+            <div class="skill-category">
+              <h3 class="skill-category__title">Architecture</h3>
+              <ul class="list"><li>Legacy Modernization</li><li>Data &amp; API Integrations</li><li>Technical Leadership</li><li>0→1 Product Delivery</li></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="education" class="section">
+        <div class="section__label">Education</div>
+        <div class="section__body">
+          <div class="education-list">
+            <article class="education-item">
+              <h3 class="education-item__degree">University Degree, Design</h3>
+              <div class="education-item__school">IADE - Creative University</div>
+              <time class="education-item__period">2010 – 2013</time>
+            </article>
+            <article class="education-item">
+              <h3 class="education-item__degree">MCP Certifications from Microsoft</h3>
+              <div class="education-item__school">New Horizons Computer Learning Centers</div>
+              <time class="education-item__period">2004 – 2005</time>
+            </article>
+            <article class="education-item">
+              <h3 class="education-item__degree">Programming Analyst, Information Technology</h3>
+              <div class="education-item__school">INEPI</div>
+              <time class="education-item__period">2003 – 2004</time>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>© <span id="year">2026</span> Hugo Bento</small>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document.getElementById("print-cv").addEventListener("click", () => window.print());
+    </script>
+  </body>
+</html>

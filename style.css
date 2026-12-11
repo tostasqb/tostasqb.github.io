@@ -6,7 +6,7 @@
   --color-ink-subtle: #6a6a6a;
   --color-divider: #e6e6e6;
   --color-accent: #111111;
-  --font-family: "Inter", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif;
   --font-size-xs: 0.8125rem;
   --font-size-sm: 0.9375rem;
   --font-size-md: 1.0625rem;
@@ -101,16 +101,24 @@ a:focus-visible::after {
 }
 
 .hero__logo {
-  max-height: 60px;
-  margin-left: -10px;
+  display: block;
+  height: 44px;
+  width: auto;
+  margin-left: -1px;
 }
 
 /* Tucked up under the logo so the two read as one signature. */
 .hero__role {
-  margin: -0.875rem 0 0;
+  margin: -0.5rem 0 0;
   font-size: var(--font-size-sm);
   font-weight: 500;
   color: var(--color-ink-muted);
+}
+
+.hero__location {
+  margin: -0.65rem 0 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-ink-subtle);
 }
 
 /* Portrait beside the headline; the text column drops under it on phones. */
@@ -159,13 +167,44 @@ a:focus-visible::after {
 .hero__links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-xs) 1.25rem;
-  padding-top: 4px;
+  padding-top: 6px;
   font-size: var(--font-size-sm);
 }
 
 .hero__links a {
   padding-bottom: 2px;
+}
+
+.hero__links a.hero__cta {
+  padding: 7px 14px;
+  border-radius: 7px;
+  background: var(--color-ink);
+  color: var(--color-background);
+  font-weight: 500;
+  transition: opacity 150ms ease;
+}
+
+.hero__links a.hero__cta::after {
+  display: none;
+}
+
+.hero__links a.hero__cta:hover,
+.hero__links a.hero__cta:focus-visible {
+  opacity: 0.84;
+}
+
+.ext {
+  font-size: 0.85em;
+  color: var(--color-ink-subtle);
+  transition: color 150ms ease, transform 150ms ease;
+  display: inline-block;
+}
+
+a:hover .ext {
+  color: var(--color-ink);
+  transform: translate(1px, -1px);
 }
 
 /* --------------------------------------------------------------------------
@@ -507,4 +546,139 @@ main {
 .print-button:focus-visible::after {
   opacity: 1;
   transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   Homepage Showcase: Shipped Work, How I Work & Compact Background
+   -------------------------------------------------------------------------- */
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.work-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.work-shot {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--color-divider);
+  background: var(--color-surface);
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.work-shot::after {
+  display: none;
+}
+
+.work-shot:hover,
+.work-shot:focus-visible {
+  border-color: #999;
+  transform: translateY(-2px);
+}
+
+.work-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.work-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.section__body .work-desc {
+  margin: 0;
+  max-width: none;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.engage-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.engage-item h3 {
+  margin: 0 0 6px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.section__body .engage-item p {
+  margin: 0;
+  max-width: none;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+}
+
+/* Collapsible earlier experience (native <details>, zero JS) */
+.experience-more {
+  border-top: 1px solid var(--color-divider);
+  padding-top: 1.25rem;
+}
+
+.experience-more__toggle {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: #cccccc;
+  text-underline-offset: 4px;
+  user-select: none;
+  transition: text-decoration-color 150ms ease;
+}
+
+.experience-more__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.experience-more__toggle:hover,
+.experience-more__toggle:focus-visible {
+  text-decoration-color: var(--color-ink);
+}
+
+.experience-more__toggle::after {
+  content: "▾";
+  font-size: 0.8em;
+  color: var(--color-ink-subtle);
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 150ms ease;
+}
+
+.experience-more[open] .experience-more__toggle::after {
+  transform: rotate(180deg);
+}
+
+.experience-more__list {
+  margin-top: 2rem;
+}
+
+@media (max-width: 44rem) {
+  .work-grid,
+  .engage-strip {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
 }

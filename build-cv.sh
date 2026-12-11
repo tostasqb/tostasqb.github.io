@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Render the CV straight from index.html + print.css to a PDF.
+# Render the CV straight from assets/cv.html + print.css to a PDF.
 #
 # This bypasses the browser print dialog, so the page margins always come from
 # @page in print.css and can't be overridden by the dialog's "Margins" control.
@@ -32,7 +32,7 @@ fi
   --disable-gpu \
   --no-pdf-header-footer \
   --print-to-pdf="$PWD/$out" \
-  "file://$PWD/index.html" \
+  "file://$PWD/assets/cv.html" \
   >/dev/null 2>&1
 
 echo "build-cv: wrote $out"
