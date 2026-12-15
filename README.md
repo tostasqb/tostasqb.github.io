@@ -1,6 +1,6 @@
 # hugobento.com
 
-Personal website and portfolio for Hugo Bento — Product Developer, Ruby on Rails Engineer, and AI Consultant.
+Personal website and portfolio for Hugo Bento — Product Builder, Senior Ruby on Rails Engineer, and UI/UX Designer.
 
 ## Overview
 This site showcases Hugo's experience in product development, AI integration, and technical skills.
@@ -31,4 +31,4 @@ Open `index.html` in your browser to preview locally. No build step required.
 Content © 2025 Hugo Bento. Code and assets are for personal/professional use only.
 
 ---
-Built with intent, calm detail, and AI assistance.
+Built with care and AI assistance.
